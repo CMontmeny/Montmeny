@@ -1,0 +1,74 @@
+/* ============================================================
+   cmontmeny.com : le thème commun à toutes les pages.
+   Un seul fichier à modifier pour changer le look du site.
+
+   Le look visé : le vieux HTML. Fond blanc, texte noir,
+   police serif par défaut, liens bleus soulignés (violets
+   quand on les a visités), des <hr> pour séparer. Aucune
+   image, aucune carte, aucun arrondi.
+   ============================================================ */
+body{
+  margin:8px;
+  background:#ffffff;
+  color:#000000;
+  font-family:"Times New Roman", Times, serif;
+  font-size:18px;
+  line-height:1.45;
+}
+a{ color:#0000ee; }
+a:visited{ color:#551a8b; }
+.mono, code, pre{ font-family:monospace; }
+
+/* ---------- En-tête commun (le même sur toutes les pages) ---------- */
+.nom-site{ font-size:26px; font-weight:bold; margin:10px 0 4px; }
+.nom-site a{ color:#000000; text-decoration:none; }
+.nom-site .domaine{ font-weight:normal; font-size:18px; }
+nav.principale{ margin:0 0 6px; }
+nav.principale a{ margin-right:14px; }
+nav.principale a.actif{ color:#000000; font-weight:bold; text-decoration:none; }
+
+/* ---------- Intro : quelques lignes, c'est tout ---------- */
+.intro{ margin:22px 0 0; }
+
+/* ---------- Bloc « En ce moment » : une liste, rien de plus ---------- */
+.en-ce-moment{ margin:26px 0 0; }
+.en-ce-moment h2{ font-size:22px; margin:0 0 8px; }
+.en-ce-moment ul{ margin:0; }
+
+/* ---------- Bloc « Conservation et vulgarisation » ---------- */
+.axes{ margin:26px 0 0; }
+.axes h2{ font-size:22px; margin:0 0 8px; }
+.axes ul{ margin:0; }
+.axes li{ margin:5px 0; }
+
+/* ---------- Page « Parcours » ---------- */
+.parcours h1{ font-size:32px; margin:14px 0 4px; }
+.parcours h2{ font-size:22px; margin:28px 0 8px; }
+.parcours ul{ margin:0; }
+.parcours li{ margin:7px 0; }
+.parcours .quand{ white-space:nowrap; }
+
+/* ---------- Liste des projets : du texte, rien de plus ---------- */
+.projets-titre{ font-size:22px; margin:34px 0 10px; }
+.projet{ margin:0 0 22px; }
+.projet h3{ font-size:21px; margin:0; }
+.projet .lieu-annee{ margin:2px 0 0; }
+.projet .desc{ margin:2px 0 0; }
+
+/* ---------- Page d'un projet ---------- */
+.retour{ margin:14px 0 0; }
+.fiche h1{ font-size:32px; margin:14px 0 4px; }
+.fiche .lieu-annee{ margin:0 0 14px; }
+.fiche .texte p{ margin:0 0 12px; }
+.prev-suiv{ margin-top:26px; font-size:18px; }
+.prev-suiv .droite{ float:right; }
+
+/* ---------- Pied de page commun ---------- */
+footer.site{ margin-top:40px; font-size:15px; }
+footer.site p{ margin:0 0 8px; }
+
+@media (max-width:640px){
+  body{ font-size:17px; }
+  .fiche h1{ font-size:27px; }
+  .prev-suiv .droite{ float:none; display:block; margin-top:8px; }
+}
