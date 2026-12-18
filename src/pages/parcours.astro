@@ -1,0 +1,16 @@
+---
+import Layout from '../layouts/Layout.astro';
+import TinaIsland from '@tinacms/astro/TinaIsland.astro';
+import PageBody from '../components/islands/PageBody.astro';
+import { getPage } from '../lib/data';
+import { islands } from '../lib/islands';
+
+const slug = 'parcours';
+const page = await getPage(slug);
+const data = page.data?.page;
+---
+<Layout title={data?.title ?? ''} nav="parcours">
+  <TinaIsland name="page" wrapper={islands.page.wrapper} params={{ slug }} primary>
+    <PageBody data={data} />
+  </TinaIsland>
+</Layout>

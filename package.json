@@ -1,14 +1,26 @@
 {
-  "description": "Site personnel de Charles Montmeny, construit avec Eleventy, éditable avec Pages CMS.",
-  "devDependencies": {
-    "@11ty/eleventy": "^3.0.0"
-  },
-  "name": "cmontmeny-com",
+  "name": "cmontmeny-com-tina",
+  "type": "module",
+  "version": "0.1.0",
   "private": true,
+  "engines": { "node": ">=22.22.0" },
   "scripts": {
-    "build": "eleventy",
-    "start": "eleventy --serve"
+    "dev": "tinacms dev -c \"astro dev\"",
+    "build": "tinacms build -c \"astro build\"",
+    "build:local": "tinacms build --local --skip-cloud-checks -c \"astro build\"",
+    "preview": "astro preview",
+    "astro": "astro"
   },
-  "version": "1.0.0",
-  "type": "module"
+  "dependencies": {
+    "@astrojs/cloudflare": "^13.7.0",
+    "@tinacms/astro": "^0.8.0",
+    "astro": "^6.4.4"
+  },
+  "devDependencies": {
+    "@tinacms/cli": "^4.0.5",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
+    "tinacms": "^3.15.2",
+    "typescript": "^6.0.3"
+  }
 }

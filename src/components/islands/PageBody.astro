@@ -1,0 +1,8 @@
+---
+import TinaMarkdown from '@tinacms/astro/TinaMarkdown.astro';
+import { tinaField } from '@tinacms/astro/tina-field';
+import type { CmsPage } from '../../lib/data';
+interface Props { data?: CmsPage | null }
+const { data } = Astro.props;
+---
+{data?.body && <div data-tina-field={tinaField(data, 'body')}><TinaMarkdown content={data.body} /></div>}

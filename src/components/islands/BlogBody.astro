@@ -1,0 +1,17 @@
+---
+import TinaMarkdown from '@tinacms/astro/TinaMarkdown.astro';
+import { tinaField } from '@tinacms/astro/tina-field';
+import { dateFr, type CmsBlog } from '../../lib/data';
+interface Props { data?: CmsBlog | null }
+const { data } = Astro.props;
+---
+{data && (
+<Fragment>
+<p class="retour"><a href="../blog.html">← Tous les billets</a></p>
+<article class="fiche">
+<h1 data-tina-field={tinaField(data, 'nom')}>{data.nom}</h1>
+<p class="lieu-annee" data-tina-field={tinaField(data, 'date')}>{dateFr(data.date)}</p>
+<div class="texte" data-tina-field={tinaField(data, 'body')}><TinaMarkdown content={data.body} /></div>
+</article>
+</Fragment>
+)}

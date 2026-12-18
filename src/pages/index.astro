@@ -1,0 +1,27 @@
+---
+import Layout from '../layouts/Layout.astro';
+import TinaIsland from '@tinacms/astro/TinaIsland.astro';
+import PageBody from '../components/islands/PageBody.astro';
+import { getPage, listProjets } from '../lib/data';
+import { islands } from '../lib/islands';
+
+const slug = 'accueil';
+const page = await getPage(slug);
+const data = page.data?.page;
+const projets = await listProjets();
+---
+<Layout title={data?.title ?? 'Charles Montmeny · cmontmeny.com'} nav="accueil">
+  <TinaIsland name="page" wrapper={islands.page.wrapper} params={{ slug }} primary>
+    <PageBody data={data} />
+  </TinaIsland>
+  <section id="projets" aria-label="Projets">
+    <h2 class="projets-titre">Projets</h2>
+    {projets.map((p) => (
+      <article class="projet">
+        <h3><a href={`projets/${p._sys.filename}.html`}>{p.nom}</a></h3>
+        <p class="lieu-annee">{p.lieu_annee}</p>
+        <p class="desc">{p.desc}</p>
+      </article>
+    ))}
+  </section>
+</Layout>

@@ -1,0 +1,39 @@
+---
+interface Props { title: string; nav?: string; prefixe?: string }
+const { title, nav, prefixe = '' } = Astro.props;
+---
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>{title}</title>
+<link rel="stylesheet" href={`${prefixe}style.css`} />
+</head>
+<body>
+
+<header class="site">
+  <p class="nom-site"><a href={`${prefixe}index.html`}>Charles Montmeny</a> <span class="domaine">· cmontmeny.com</span></p>
+  <nav class="principale" aria-label="Navigation principale">
+    <a href={`${prefixe}index.html`} class={nav === 'accueil' ? 'actif' : undefined}>Accueil</a>
+    <a href={`${prefixe}parcours.html`} class={nav === 'parcours' ? 'actif' : undefined}>Parcours</a>
+    <a href={`${prefixe}notes.html`} class={nav === 'notes' ? 'actif' : undefined}>Notes</a>
+    <a href={`${prefixe}blog.html`} class={nav === 'blog' ? 'actif' : undefined}>Blog</a>
+  </nav>
+  <hr />
+</header>
+
+<main>
+<slot />
+</main>
+
+<footer class="site">
+  <hr />
+  <p><a href="https://calendar.app.google/vJUoo9TyddpsEjr98">Prendre rendez-vous avec Charles</a> · Rencontre de 30 minutes</p>
+  <p>Créé avec quelques miettes de cajous. Charles</p>
+</footer>
+
+</body>
+</html>

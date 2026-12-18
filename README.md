@@ -1,67 +1,77 @@
-# cmontmeny.com
+# cmontmeny.com, Astro + TinaCMS
 
-Site personnel de Charles Montmeny. Le contenu est en Markdown,
-construit avec Eleventy, hébergé sur Cloudflare Pages, et éditable
-en visuel avec Pages CMS.
+Site de Charles Montmeny, Astro + TinaCMS pour l'édition visuelle
+sur place : on clique sur un texte dans l'aperçu, le champ s'ouvre,
+la page se met à jour pendant qu'on tape. Édition en ligne à
+cmontmeny.com/admin, connexion TinaCloud. Ancien site Eleventy
+conservé localement dans `../cmontmeny-com-cms/`.
 
-## Modifier le site (Pages CMS)
+## Architecture
 
-1. Va sur https://app.pagescms.org et connecte-toi avec GitHub.
-2. La première fois, installe l'application Pages CMS sur le dépôt
-   « Montmeny » quand GitHub le demande.
-3. Choisis le dépôt Montmeny, branche `main`.
-4. Dans la barre latérale : Accueil, Parcours, Notes, et la
-   collection Projets. Clique une page, modifie le texte dans
-   l'éditeur visuel, puis sauvegarde.
-5. Chaque sauvegarde fait un commit sur GitHub. Cloudflare Pages
-   reconstruit et publie le site tout seul, en une minute environ.
+- Astro 6, sortie statique, adaptateur `@astrojs/cloudflare`.
+  La seule route dynamique est `/tina-island/[name]`, qui re-rend la
+  section éditée pendant l'édition visuelle. `wrangler.jsonc` active
+  `nodejs_compat`, requis par cette route (AsyncLocalStorage).
+- TinaCMS via `@tinacms/astro` (pas de React dans les pages).
+  Collections dans `tina/config.ts` : Pages, Projets, Blog, champs
+  en français. Contenu Markdown dans `src/content/`.
+- Îles éditables : `src/lib/islands.ts` (registre), `src/lib/data.ts`
+  (chargeurs), `src/components/islands/*.astro` (rendu + tinaField).
+- Même `style.css` vieux HTML (dans `public/`), même en-tête,
+  navigation et pied de page, mêmes URLs : `/index.html`,
+  `/parcours.html`, `/notes.html`, `/blog.html`,
+  `/projets/<slug>.html` (build `format: 'file'`).
+- Liste des projets de l'accueil et liens précédent/suivant générés
+  depuis la collection Projets, triés par le champ Ordre.
 
-Le champ « Titre de l'onglet » est le titre affiché dans l'onglet
-du navigateur. Le champ « Contenu de la page » est le corps de la
-page. L'en-tête, la navigation et le pied de page sont communs à
-toutes les pages et ne s'éditent pas dans Pages CMS.
-
-Attention : certaines parties des pages (les blocs de l'accueil,
-la fiche d'un projet, les liens précédent/suivant) gardent un peu
-de HTML pour conserver la mise en forme. Modifie le texte, mais
-évite d'effacer ces balises. Pour un nouveau projet, il faudra
-aussi l'ajouter à la liste de l'accueil et ajuster les liens
-précédent/suivant, à la main ou en le demandant à Millie.
-
-Les images téléversées dans Pages CMS vont dans `src/images/` et
-sont servies sous `/images/`.
-
-## Comment le build marche
-
-- `src/` : les pages en Markdown (`index.md`, `parcours.md`,
-  `notes.md`, `projets/*.md`), avec un frontmatter qui fixe le
-  titre, l'adresse de sortie (`permalink`) et le lien de
-  navigation actif.
-- `src/_includes/layout.njk` : le gabarit commun, en-tête,
-  navigation et pied de page.
-- `src/style.css` : le thème vieux HTML (fond blanc, Times, liens
-  bleus soulignés, violets une fois visités), copié tel quel.
-- `eleventy.config.js` : entrée `src/`, sortie `_site/`.
-- `.pages.yml` : ce que Pages CMS peut éditer.
-
-En local :
+## Commandes
 
 ```sh
 npm install
-npm run build   # génère _site/
-npm start       # serveur local de prévisualisation
+npm run dev          # Tina + Astro, admin sur http://localhost:4321/admin/
+npm run build:local  # build complet sans TinaCloud (vérification locale)
+npm run build        # build de production, exige TinaCloud (voir plus bas)
 ```
 
-Les adresses restent les mêmes qu'avant : `index.html`,
-`parcours.html`, `notes.html`, `projets/<nom>.html`.
+Vérifié le 2026-12-18 : `build:local` passe, les 9 pages sortent aux
+mêmes chemins que le site Eleventy, texte visible identique page par
+page. Dev local : accueil, page projet et `/admin/index.html`
+répondent 200, l'île Tina est présente dans l'accueil.
 
-## Réglages Cloudflare Pages
+## Ce qu'il reste pour mettre en ligne
 
-Projet Pages branché sur le dépôt GitHub « Montmeny », branche
-`main`, avec :
+1. Charles crée un projet gratuit sur app.tina.io (TinaCloud),
+   branché sur le dépôt GitHub CMontmeny/Montmeny, branche main.
+2. Mettre `PUBLIC_TINA_CLIENT_ID` et `TINA_TOKEN` en variables
+   d'environnement Cloudflare (jamais dans le dépôt, voir
+   `.env.example`).
+3. Pousser ce dossier dans le dépôt (remplace l'Eleventy), puis
+   changer le build Cloudflare Pages : commande `npm run build`,
+   sortie `dist/client`, et vérifier que la fonction serveur
+   (`dist/server`, route /tina-island) est bien déployée. Avec
+   l'adaptateur Cloudflare, le déploiement ressemble plus à Workers
+   qu'à du Pages statique pur : à valider sur un déploiement de
+   prévisualisation avant de basculer le domaine.
+4. Tester l'édition visuelle en production sur cmontmeny.com/admin
+   (connexion TinaCloud), créer un billet de blog test, vérifier le
+   commit et le redéploiement.
+5. Sveltia et Pages CMS : ils éditent l'ancien contenu Eleventy
+   (`src/*.md` à la racine du dépôt actuel). Après la bascule, le
+   contenu vit dans `src/content/`, leurs configurations ne pointent
+   plus au bon endroit. À retirer ou à repointer ; Tina devient
+   l'éditeur principal, garder les deux crée deux sources de vérité.
 
-- Commande de build : `npm run build`
-- Dossier de sortie : `_site`
-- Répertoire racine : laisser vide (racine du dépôt)
+## Risques et écarts connus
 
-Coût visé : 0 $ d'hébergement, seuls les domaines restent.
+- TinaCloud devient un tiers dans la boucle d'édition (compte,
+  limites du plan gratuit, disponibilité). Le site public reste
+  statique et gratuit chez Cloudflare.
+- Le corps des pages est du Markdown propre : les anciennes classes
+  de sections de l'accueil (intro, en-ce-moment, axes) et les
+  `span.quand` du parcours ont sauté. Texte identique, mise en forme
+  très légèrement différente (titres et listes par défaut du thème).
+- Un nouveau projet créé dans Tina apparaît sur l'accueil (champ
+  Ordre), mais sa page n'a les liens précédent/suivant qu'après un
+  rebuild, comme maintenant.
+- `npm install` est lourd (environ 1 300 paquets, React pour
+  l'admin Tina seulement) et le premier dev est lent à démarrer.

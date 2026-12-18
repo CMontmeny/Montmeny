@@ -1,0 +1,22 @@
+---
+import TinaMarkdown from '@tinacms/astro/TinaMarkdown.astro';
+import { tinaField } from '@tinacms/astro/tina-field';
+import type { CmsProjet } from '../../lib/data';
+interface Props { data?: CmsProjet | null; precedent?: { slug: string; nom: string } | null; suivant?: { slug: string; nom: string } | null }
+const { data, precedent, suivant } = Astro.props;
+---
+{data && (
+<Fragment>
+<p class="retour"><a href="../index.html">← Tous les projets</a></p>
+<article class="fiche">
+<h1 data-tina-field={tinaField(data, 'nom')}>{data.nom}</h1>
+<p class="lieu-annee" data-tina-field={tinaField(data, 'lieu_annee')}>{data.lieu_annee}</p>
+<div class="texte" data-tina-field={tinaField(data, 'body')}><TinaMarkdown content={data.body} /></div>
+<hr />
+<nav class="prev-suiv">
+  {precedent && <a href={`${precedent.slug}.html`}>← {precedent.nom}</a>}
+  {suivant && <a href={`${suivant.slug}.html`} class="droite">{suivant.nom} →</a>}
+</nav>
+</article>
+</Fragment>
+)}

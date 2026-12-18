@@ -1,0 +1,17 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { dateFr, listBlogs } from '../../lib/data';
+const billets = await listBlogs();
+---
+<Layout title="Blog · Charles Montmeny" nav="blog">
+  <section class="blog">
+    <h2 class="projets-titre">Blog</h2>
+    {billets.length ? billets.map((b) => (
+      <article class="projet">
+        <h3><a href={`blog/${b._sys.filename}.html`}>{b.nom}</a></h3>
+        <p class="lieu-annee">{dateFr(b.date)}</p>
+        {b.desc && <p class="desc">{b.desc}</p>}
+      </article>
+    )) : <p>Aucun billet pour l'instant.</p>}
+  </section>
+</Layout>

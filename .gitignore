@@ -1,2 +1,9 @@
 node_modules/
-_site/
+dist/
+.astro/
+.wrangler/
+.env
+.env.*
+!.env.example
+tina/__generated__/
+public/admin/

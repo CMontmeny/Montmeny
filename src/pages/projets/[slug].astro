@@ -1,0 +1,27 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import TinaIsland from '@tinacms/astro/TinaIsland.astro';
+import ProjetBody from '../../components/islands/ProjetBody.astro';
+import { getProjet, listProjets } from '../../lib/data';
+import { islands } from '../../lib/islands';
+
+export async function getStaticPaths() {
+  const projets = await listProjets();
+  return projets.map((p, i) => ({
+    params: { slug: p._sys.filename },
+    props: {
+      precedent: projets[i - 1] ? { slug: projets[i - 1]._sys.filename, nom: projets[i - 1].nom ?? '' } : null,
+      suivant: projets[i + 1] ? { slug: projets[i + 1]._sys.filename, nom: projets[i + 1].nom ?? '' } : null,
+    },
+  }));
+}
+const slug = (Astro.params.slug ?? '').toString();
+const { precedent, suivant } = Astro.props;
+const projet = await getProjet(slug);
+const data = projet.data?.projet;
+---
+<Layout title={data?.title ?? ''} prefixe="../">
+  <TinaIsland name="projet" wrapper={islands.projet.wrapper} params={{ slug }} primary>
+    <ProjetBody data={data} precedent={precedent} suivant={suivant} />
+  </TinaIsland>
+</Layout>
