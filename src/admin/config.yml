@@ -52,6 +52,25 @@ collections:
     slug: '{{slug}}'
     fields:
       - { name: title, label: Titre de l'onglet, widget: string }
+      - { name: nom, label: Nom du projet (liste de l'accueil), widget: string }
+      - { name: lieu_annee, label: Lieu et année, widget: string, required: false }
+      - { name: desc, label: Description courte (accueil), widget: text, required: false }
+      - { name: ordre, label: Ordre sur l'accueil, widget: number, value_type: int, default: 99 }
       - { name: layout, widget: hidden, default: layout.njk }
       - { name: permalink, widget: hidden, required: false }
+      - { name: tags, widget: hidden, default: projets }
       - { name: body, label: Contenu de la page, widget: markdown }
+
+  - name: blog
+    label: Blog
+    folder: src/blog
+    create: true
+    slug: '{{slug}}'
+    fields:
+      - { name: title, label: Titre de l'onglet, widget: string }
+      - { name: nom, label: Titre du billet, widget: string }
+      - { name: date, label: Date, widget: datetime, format: 'YYYY-MM-DD', date_format: 'YYYY-MM-DD', time_format: false }
+      - { name: desc, label: Résumé court (liste du blog), widget: text, required: false }
+      - { name: layout, widget: hidden, default: blog.njk }
+      - { name: tags, widget: hidden, default: blog }
+      - { name: body, label: Contenu du billet, widget: markdown }

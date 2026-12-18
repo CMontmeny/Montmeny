@@ -2,6 +2,11 @@
 title: "Trucs cool · Charles Montmeny"
 layout: layout.njk
 permalink: /projets/trucs-cool.html
+tags: projets
+ordre: 5
+nom: "Trucs cool"
+lieu_annee: "Collection · un peu partout · en continu"
+desc: "Des trucs cool trouvés en chemin : objets, idées et curiosités qui méritaient une place quelque part."
 ---
 <p class="retour"><a href="../index.html">← Tous les projets</a></p>
 <article class="fiche">

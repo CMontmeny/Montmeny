@@ -1,4 +1,4 @@
-{% set prefixe = "../" if page.url.startsWith("/projets/") else "" %}<!doctype html>
+{% set prefixe = "../" if page.url.startsWith("/projets/") or page.url.startsWith("/blog/") else "" %}<!doctype html>
 <html lang="fr">
 <head>
 <meta charset="utf-8" />
@@ -16,6 +16,7 @@
     <a href="{{ prefixe }}index.html"{% if nav == "accueil" %} class="actif"{% endif %}>Accueil</a>
     <a href="{{ prefixe }}parcours.html"{% if nav == "parcours" %} class="actif"{% endif %}>Parcours</a>
     <a href="{{ prefixe }}notes.html"{% if nav == "notes" %} class="actif"{% endif %}>Notes</a>
+    <a href="{{ prefixe }}blog.html"{% if nav == "blog" %} class="actif"{% endif %}>Blog</a>
   </nav>
   <hr />
 </header>

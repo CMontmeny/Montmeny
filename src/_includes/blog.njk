@@ -1,0 +1,11 @@
+---
+layout: layout.njk
+---
+<p class="retour"><a href="../blog.html">← Tous les billets</a></p>
+<article class="fiche">
+<h1>{{ nom or title }}</h1>
+<p class="lieu-annee">{{ date | dateFr }}</p>
+<div class="texte">
+{{ content | safe }}
+</div>
+</article>

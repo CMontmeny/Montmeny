@@ -24,8 +24,55 @@ content:
         label: Titre de l'onglet
         type: string
         required: true
+      - name: nom
+        label: Nom du projet (liste de l'accueil)
+        type: string
+      - name: lieu_annee
+        label: Lieu et année
+        type: string
+      - name: desc
+        label: Description courte (accueil)
+        type: text
+      - name: ordre
+        label: Ordre sur l'accueil
+        type: number
+      - name: tags
+        type: string
+        hidden: true
+        default: projets
       - name: body
         label: Contenu de la page
+        type: rich-text
+
+  - name: blog
+    label: Blog
+    type: collection
+    path: src/blog
+    filename: '{primary}.md'
+    fields:
+      - name: title
+        label: Titre de l'onglet
+        type: string
+        required: true
+      - name: nom
+        label: Titre du billet
+        type: string
+      - name: date
+        label: Date
+        type: date
+      - name: desc
+        label: Résumé court (liste du blog)
+        type: text
+      - name: layout
+        type: string
+        hidden: true
+        default: blog.njk
+      - name: tags
+        type: string
+        hidden: true
+        default: blog
+      - name: body
+        label: Contenu du billet
         type: rich-text
 
   - name: parcours
@@ -38,8 +85,55 @@ content:
         label: Titre de l'onglet
         type: string
         required: true
+      - name: nom
+        label: Nom du projet (liste de l'accueil)
+        type: string
+      - name: lieu_annee
+        label: Lieu et année
+        type: string
+      - name: desc
+        label: Description courte (accueil)
+        type: text
+      - name: ordre
+        label: Ordre sur l'accueil
+        type: number
+      - name: tags
+        type: string
+        hidden: true
+        default: projets
       - name: body
         label: Contenu de la page
+        type: rich-text
+
+  - name: blog
+    label: Blog
+    type: collection
+    path: src/blog
+    filename: '{primary}.md'
+    fields:
+      - name: title
+        label: Titre de l'onglet
+        type: string
+        required: true
+      - name: nom
+        label: Titre du billet
+        type: string
+      - name: date
+        label: Date
+        type: date
+      - name: desc
+        label: Résumé court (liste du blog)
+        type: text
+      - name: layout
+        type: string
+        hidden: true
+        default: blog.njk
+      - name: tags
+        type: string
+        hidden: true
+        default: blog
+      - name: body
+        label: Contenu du billet
         type: rich-text
 
   - name: notes
@@ -52,8 +146,55 @@ content:
         label: Titre de l'onglet
         type: string
         required: true
+      - name: nom
+        label: Nom du projet (liste de l'accueil)
+        type: string
+      - name: lieu_annee
+        label: Lieu et année
+        type: string
+      - name: desc
+        label: Description courte (accueil)
+        type: text
+      - name: ordre
+        label: Ordre sur l'accueil
+        type: number
+      - name: tags
+        type: string
+        hidden: true
+        default: projets
       - name: body
         label: Contenu de la page
+        type: rich-text
+
+  - name: blog
+    label: Blog
+    type: collection
+    path: src/blog
+    filename: '{primary}.md'
+    fields:
+      - name: title
+        label: Titre de l'onglet
+        type: string
+        required: true
+      - name: nom
+        label: Titre du billet
+        type: string
+      - name: date
+        label: Date
+        type: date
+      - name: desc
+        label: Résumé court (liste du blog)
+        type: text
+      - name: layout
+        type: string
+        hidden: true
+        default: blog.njk
+      - name: tags
+        type: string
+        hidden: true
+        default: blog
+      - name: body
+        label: Contenu du billet
         type: rich-text
 
   - name: projets
@@ -66,6 +207,53 @@ content:
         label: Titre de l'onglet
         type: string
         required: true
+      - name: nom
+        label: Nom du projet (liste de l'accueil)
+        type: string
+      - name: lieu_annee
+        label: Lieu et année
+        type: string
+      - name: desc
+        label: Description courte (accueil)
+        type: text
+      - name: ordre
+        label: Ordre sur l'accueil
+        type: number
+      - name: tags
+        type: string
+        hidden: true
+        default: projets
       - name: body
         label: Contenu de la page
+        type: rich-text
+
+  - name: blog
+    label: Blog
+    type: collection
+    path: src/blog
+    filename: '{primary}.md'
+    fields:
+      - name: title
+        label: Titre de l'onglet
+        type: string
+        required: true
+      - name: nom
+        label: Titre du billet
+        type: string
+      - name: date
+        label: Date
+        type: date
+      - name: desc
+        label: Résumé court (liste du blog)
+        type: text
+      - name: layout
+        type: string
+        hidden: true
+        default: blog.njk
+      - name: tags
+        type: string
+        hidden: true
+        default: blog
+      - name: body
+        label: Contenu du billet
         type: rich-text

@@ -2,6 +2,11 @@
 title: "Des fichiers audio enregistrés dans la brume · Charles Montmeny"
 layout: layout.njk
 permalink: /projets/audio-dans-la-brume.html
+tags: projets
+ordre: 3
+nom: "Des fichiers audio enregistrés dans la brume"
+lieu_annee: "Enregistrements de terrain · SoundCloud · en continu"
+desc: "Des sons pris dehors, tôt le matin : forêts mouillées, lacs calmes, oiseaux qu'on entend sans les voir. À écouter sur SoundCloud."
 ---
 <p class="retour"><a href="../index.html">← Tous les projets</a></p>
 <article class="fiche">

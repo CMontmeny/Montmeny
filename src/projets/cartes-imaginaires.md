@@ -2,6 +2,11 @@
 title: "Cartes imaginaires · Charles Montmeny"
 layout: layout.njk
 permalink: /projets/cartes-imaginaires.html
+tags: projets
+ordre: 4
+nom: "Cartes imaginaires"
+lieu_annee: "Cartographie · des lieux qui n'existent pas · en continu"
+desc: "La cartographie de pays inventés : des rivières qui tournent en rond, des îles qui déménagent, des forêts qui n'ont jamais été coupées."
 ---
 <p class="retour"><a href="../index.html">← Tous les projets</a></p>
 <article class="fiche">
