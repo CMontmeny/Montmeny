@@ -1,0 +1,34 @@
+{% set prefixe = "../" if page.url.startsWith("/projets/") else "" %}<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>{{ title }}</title>
+<link rel="stylesheet" href="{{ prefixe }}style.css" />
+</head>
+<body>
+
+<header class="site">
+  <p class="nom-site"><a href="{{ prefixe }}index.html">Charles Montmeny</a> <span class="domaine">· cmontmeny.com</span></p>
+  <nav class="principale" aria-label="Navigation principale">
+    <a href="{{ prefixe }}index.html"{% if nav == "accueil" %} class="actif"{% endif %}>Accueil</a>
+    <a href="{{ prefixe }}parcours.html"{% if nav == "parcours" %} class="actif"{% endif %}>Parcours</a>
+    <a href="{{ prefixe }}notes.html"{% if nav == "notes" %} class="actif"{% endif %}>Notes</a>
+  </nav>
+  <hr />
+</header>
+
+<main>
+{{ content | safe }}
+</main>
+
+<footer class="site">
+  <hr />
+  <p><a href="https://calendar.app.google/vJUoo9TyddpsEjr98">Prendre rendez-vous avec Charles</a> · Rencontre de 30 minutes</p>
+  <p>Créé avec quelques miettes de cajous. Charles</p>
+</footer>
+
+</body>
+</html>

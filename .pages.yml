@@ -1,0 +1,71 @@
+# Configuration Pages CMS pour cmontmeny.com
+# Édition visuelle sur https://app.pagescms.org
+# Chaque sauvegarde fait un commit sur GitHub, Cloudflare Pages
+# reconstruit le site automatiquement.
+
+media:
+  input: src/images
+  output: /images
+
+# Conserver le frontmatter non affiché dans l'éditeur
+# (layout, permalink, nav) lors des sauvegardes.
+settings:
+  content:
+    merge: true
+
+content:
+  - name: accueil
+    label: Accueil
+    type: file
+    path: src/index.md
+    operations: false
+    fields:
+      - name: title
+        label: Titre de l'onglet
+        type: string
+        required: true
+      - name: body
+        label: Contenu de la page
+        type: rich-text
+
+  - name: parcours
+    label: Parcours
+    type: file
+    path: src/parcours.md
+    operations: false
+    fields:
+      - name: title
+        label: Titre de l'onglet
+        type: string
+        required: true
+      - name: body
+        label: Contenu de la page
+        type: rich-text
+
+  - name: notes
+    label: Notes
+    type: file
+    path: src/notes.md
+    operations: false
+    fields:
+      - name: title
+        label: Titre de l'onglet
+        type: string
+        required: true
+      - name: body
+        label: Contenu de la page
+        type: rich-text
+
+  - name: projets
+    label: Projets
+    type: collection
+    path: src/projets
+    filename: '{primary}.md'
+    fields:
+      - name: title
+        label: Titre de l'onglet
+        type: string
+        required: true
+      - name: body
+        label: Contenu de la page
+        type: rich-text
