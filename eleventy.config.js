@@ -5,6 +5,7 @@ export default function (eleventyConfig) {
   // Fichiers copiés tels quels dans _site/
   eleventyConfig.addPassthroughCopy("src/style.css");
   eleventyConfig.addPassthroughCopy("src/images");
+  eleventyConfig.addPassthroughCopy("src/admin");
 
   return {
     dir: {

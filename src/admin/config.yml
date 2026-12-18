@@ -1,0 +1,57 @@
+# Sveltia CMS pour cmontmeny.com
+# Édition sur https://cmontmeny.com/admin/
+# Connexion par jeton GitHub limité à ce dépôt (Contents: read and write).
+backend:
+  name: github
+  repo: CMontmeny/Montmeny
+  branch: main
+  auth_methods: [token]
+
+locale: fr
+site_url: https://cmontmeny.com
+display_url: https://cmontmeny.com
+media_folder: src/images
+public_folder: /images
+
+collections:
+  - name: pages
+    label: Pages
+    files:
+      - name: accueil
+        label: Accueil
+        file: src/index.md
+        fields:
+          - { name: title, label: Titre de l'onglet, widget: string }
+          - { name: layout, widget: hidden, default: layout.njk }
+          - { name: permalink, widget: hidden, default: /index.html }
+          - { name: nav, widget: hidden, default: accueil }
+          - { name: body, label: Contenu de la page, widget: markdown }
+      - name: parcours
+        label: Parcours
+        file: src/parcours.md
+        fields:
+          - { name: title, label: Titre de l'onglet, widget: string }
+          - { name: layout, widget: hidden, default: layout.njk }
+          - { name: permalink, widget: hidden, default: /parcours.html }
+          - { name: nav, widget: hidden, default: parcours }
+          - { name: body, label: Contenu de la page, widget: markdown }
+      - name: notes
+        label: Notes
+        file: src/notes.md
+        fields:
+          - { name: title, label: Titre de l'onglet, widget: string }
+          - { name: layout, widget: hidden, default: layout.njk }
+          - { name: permalink, widget: hidden, default: /notes.html }
+          - { name: nav, widget: hidden, default: notes }
+          - { name: body, label: Contenu de la page, widget: markdown }
+
+  - name: projets
+    label: Projets
+    folder: src/projets
+    create: true
+    slug: '{{slug}}'
+    fields:
+      - { name: title, label: Titre de l'onglet, widget: string }
+      - { name: layout, widget: hidden, default: layout.njk }
+      - { name: permalink, widget: hidden, required: false }
+      - { name: body, label: Contenu de la page, widget: markdown }
