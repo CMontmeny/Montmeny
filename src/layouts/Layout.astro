@@ -30,6 +30,17 @@ const vars = [
   `--largeur-max:${largeur > 0 ? `${largeur}px` : 'none'}`,
   `--soulignement:${t.liens_soulignes === false ? 'none' : 'underline'}`,
 ].join(';');
+// Nouvelles pages créées dans Tina : celles avec « Afficher dans le
+// menu » coché apparaissent après Blog, triées par Ordre dans le menu.
+const fichiersPages = import.meta.glob('../content/pages/*.md', { eager: true }) as Record<string, any>;
+const pagesMenu = Object.entries(fichiersPages)
+  .map(([chemin, mod]) => ({
+    slug: chemin.split('/').pop()?.replace(/\.md$/, '') ?? '',
+    fm: mod.frontmatter ?? {},
+  }))
+  .filter((p) => p.fm.dans_menu === true && !['accueil', 'parcours', 'notes'].includes(p.slug))
+  .sort((a, b) => (a.fm.ordre_menu ?? 99) - (b.fm.ordre_menu ?? 99))
+  .map((p) => ({ slug: p.slug, nom: String(p.fm.nom_menu || p.slug) }));
 ---
 <!doctype html>
 <html lang="fr">
@@ -51,6 +62,9 @@ const vars = [
     <a href={`${prefixe}parcours.html`} class={nav === 'parcours' ? 'actif' : undefined}>Parcours</a>
     <a href={`${prefixe}notes.html`} class={nav === 'notes' ? 'actif' : undefined}>Notes</a>
     <a href={`${prefixe}blog.html`} class={nav === 'blog' ? 'actif' : undefined}>Blog</a>
+    {pagesMenu.map((p) => (
+      <a href={`${prefixe}${p.slug}.html`} class={nav === p.slug ? 'actif' : undefined}>{p.nom}</a>
+    ))}
   </nav>
   <hr />
 </header>

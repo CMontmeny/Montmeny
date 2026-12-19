@@ -25,6 +25,9 @@ export default defineConfig({
         },
         fields: [
           { name: "title", label: "Titre de l'onglet", type: "string", isTitle: true, required: true },
+          { name: "nom_menu", label: "Nom dans le menu (nouvelles pages)", type: "string" },
+          { name: "dans_menu", label: "Afficher dans le menu du haut", type: "boolean" },
+          { name: "ordre_menu", label: "Ordre dans le menu", type: "number" },
           { name: "body", label: "Contenu de la page", type: "rich-text", isBody: true },
         ],
       },

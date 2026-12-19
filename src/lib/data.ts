@@ -8,6 +8,10 @@ export const getProjet = (slug: string) =>
 export const getBlog = (slug: string) =>
   requestWithMetadata(client.queries.blog({ relativePath: `${slug}.md` }), { priority: 'primary' });
 
+export async function listPages() {
+  const r = await client.queries.pageConnection();
+  return (r.data.pageConnection.edges ?? []).flatMap((e) => (e?.node ? [e.node] : []));
+}
 export async function listProjets() {
   const r = await client.queries.projetConnection();
   return (r.data.projetConnection.edges ?? [])

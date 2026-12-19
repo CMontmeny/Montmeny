@@ -1,0 +1,25 @@
+---
+import Layout from '../layouts/Layout.astro';
+import TinaIsland from '@tinacms/astro/TinaIsland.astro';
+import PageBody from '../components/islands/PageBody.astro';
+import { getPage, listPages } from '../lib/data';
+import { islands } from '../lib/islands';
+
+// Nouvelles pages créées dans l'éditeur Tina, onglet Pages.
+// Accueil, Parcours et Notes ont leurs propres routes, Blog aussi.
+export async function getStaticPaths() {
+  const reservees = new Set(['accueil', 'parcours', 'notes', 'blog', 'admin', 'projets']);
+  const pages = await listPages();
+  return pages
+    .filter((p) => !reservees.has(p._sys.filename))
+    .map((p) => ({ params: { slug: p._sys.filename } }));
+}
+const slug = (Astro.params.slug ?? '').toString();
+const page = await getPage(slug);
+const data = page.data?.page;
+---
+<Layout title={data?.title ?? ''} nav={slug}>
+  <TinaIsland name="page" wrapper={islands.page.wrapper} params={{ slug }} primary>
+    <PageBody data={data} />
+  </TinaIsland>
+</Layout>
