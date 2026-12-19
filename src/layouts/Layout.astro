@@ -1,6 +1,35 @@
 ---
+import theme from '../content/theme/theme.json';
 interface Props { title: string; nav?: string; prefixe?: string }
 const { title, nav, prefixe = '' } = Astro.props;
+// Thème modifiable dans l'éditeur Tina, onglet Thème.
+// Valeurs nettoyées ici pour qu'un réglage ne puisse pas casser la page.
+const couleur = (v: unknown, defaut: string) =>
+  typeof v === 'string' && /^#[0-9a-fA-F]{3,8}$/.test(v) ? v : defaut;
+const nombre = (v: unknown, defaut: number, min: number, max: number) =>
+  typeof v === 'number' && Number.isFinite(v) ? Math.min(max, Math.max(min, v)) : defaut;
+const polices: Record<string, string> = {
+  times: '"Times New Roman", Times, serif',
+  georgia: 'Georgia, "Times New Roman", serif',
+  arial: 'Arial, Helvetica, sans-serif',
+  verdana: 'Verdana, Geneva, sans-serif',
+  courier: '"Courier New", Courier, monospace',
+  systeme: 'system-ui, -apple-system, "Segoe UI", sans-serif',
+};
+const t = theme as Record<string, unknown>;
+const largeur = nombre(t.largeur_max, 0, 0, 2000);
+const vars = [
+  `--fond:${couleur(t.fond, '#ffffff')}`,
+  `--texte:${couleur(t.texte, '#000000')}`,
+  `--liens:${couleur(t.liens, '#0000ee')}`,
+  `--liens-visites:${couleur(t.liens_visites, '#551a8b')}`,
+  `--police:${polices[String(t.police)] ?? polices.times}`,
+  `--taille-texte:${nombre(t.taille_texte, 18, 12, 32)}px`,
+  `--interligne:${['1.3', '1.45', '1.6', '1.8'].includes(String(t.interligne)) ? String(t.interligne) : '1.45'}`,
+  `--taille-titre-site:${nombre(t.taille_titre_site, 26, 14, 64)}px`,
+  `--largeur-max:${largeur > 0 ? `${largeur}px` : 'none'}`,
+  `--soulignement:${t.liens_soulignes === false ? 'none' : 'underline'}`,
+].join(';');
 ---
 <!doctype html>
 <html lang="fr">
@@ -11,6 +40,7 @@ const { title, nav, prefixe = '' } = Astro.props;
 <link rel="icon" href="data:," />
 <title>{title}</title>
 <link rel="stylesheet" href={`${prefixe}style.css`} />
+<style set:html={`:root{${vars}}`}></style>
 </head>
 <body>
 

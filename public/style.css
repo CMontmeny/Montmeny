@@ -1,6 +1,9 @@
 /* ============================================================
    cmontmeny.com : le thème commun à toutes les pages.
-   Un seul fichier à modifier pour changer le look du site.
+   Les couleurs, la police et les tailles se règlent dans
+   l'éditeur Tina, onglet Thème (variables --fond, --texte,
+   --liens, etc. injectées par le Layout). Ce fichier garde
+   la structure et les valeurs par défaut, vieux HTML.
 
    Le look visé : le vieux HTML. Fond blanc, texte noir,
    police serif par défaut, liens bleus soulignés (violets
@@ -8,24 +11,26 @@
    image, aucune carte, aucun arrondi.
    ============================================================ */
 body{
-  margin:8px;
-  background:#ffffff;
-  color:#000000;
-  font-family:"Times New Roman", Times, serif;
-  font-size:18px;
-  line-height:1.45;
+  margin:8px auto;
+  padding:0 8px;
+  max-width:var(--largeur-max, none);
+  background:var(--fond, #ffffff);
+  color:var(--texte, #000000);
+  font-family:var(--police, "Times New Roman", Times, serif);
+  font-size:var(--taille-texte, 18px);
+  line-height:var(--interligne, 1.45);
 }
-a{ color:#0000ee; }
-a:visited{ color:#551a8b; }
+a{ color:var(--liens, #0000ee); text-decoration:var(--soulignement, underline); }
+a:visited{ color:var(--liens-visites, #551a8b); }
 .mono, code, pre{ font-family:monospace; }
 
 /* ---------- En-tête commun (le même sur toutes les pages) ---------- */
-.nom-site{ font-size:26px; font-weight:bold; margin:10px 0 4px; }
-.nom-site a{ color:#000000; text-decoration:none; }
+.nom-site{ font-size:var(--taille-titre-site, 26px); font-weight:bold; margin:10px 0 4px; }
+.nom-site a{ color:var(--texte, #000000); text-decoration:none; }
 .nom-site .domaine{ font-weight:normal; font-size:18px; }
 nav.principale{ margin:0 0 6px; }
 nav.principale a{ margin-right:14px; }
-nav.principale a.actif{ color:#000000; font-weight:bold; text-decoration:none; }
+nav.principale a.actif{ color:var(--texte, #000000); font-weight:bold; text-decoration:none; }
 
 /* ---------- Intro : quelques lignes, c'est tout ---------- */
 .intro{ margin:22px 0 0; }
