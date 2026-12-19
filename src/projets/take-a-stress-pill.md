@@ -1,15 +1,13 @@
 ---
-title: "Take a stress pill and think things over · Charles Montmeny"
+title: Take a stress pill and think things over · Charles Montmeny
+nom: Take a stress pill and think things over
+lieu_annee: EP électroacoustique · 2014 · Bandcamp
+desc: Un EP électroacoustique paru en 2014, sur Bandcamp.
+ordre: 2
 layout: layout.njk
 permalink: /projets/take-a-stress-pill.html
 tags: projets
-ordre: 2
-nom: "Take a stress pill and think things over"
-lieu_annee: "EP électroacoustique · 2014 · Bandcamp"
-desc: "Un EP électroacoustique paru en 2014, sur Bandcamp."
 ---
-<p class="retour"><a href="../index.html">← Tous les projets</a></p>
-<article class="fiche">
 
 # Take a stress pill and think things over
 
