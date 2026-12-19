@@ -1,12 +1,14 @@
 ---
-title: "Charles Montmeny · cmontmeny.com"
+title: Charles Montmeny · cmontmeny.com
 layout: layout.njk
 permalink: /index.html
 nav: accueil
 ---
 
   <section class="intro">
-    <p>Bonjour ! Je suis Charles Montmeny, artiste écologiste à Québec. J'étudie en aménagement et environnement forestiers à l'Université Laval, et ce qui me tient le plus à cœur, ce sont les projets de conservation et la vulgarisation scientifique, parler de la forêt et du vivant avec le monde. Je fais aussi de la musique, de la radio, du son et des zines. Voici ce que je fais, et ce que j'ai fait.</p>
+    <p>Bonjour ! Je suis Charles Montmeny, artiste écologiste à Québec. J'étudie en aménagement et environnement forestiers à l'Université Laval, et ce qui me tient le plus à cœur, ce sont les projets de conservation et la vulgarisation scientifique, parler de la forêt et d
+
+u vivant avec le monde. Je fais aussi de la musique, de la radio, du son et des zines. Voici ce que je fais, et ce que j'ai fait.</p>
     <p>Le résumé de mon parcours est sur la page <a href="parcours.html">Parcours</a>.</p>
     <p>Pour me rencontrer, tu peux <a href="https://calendar.app.google/vJUoo9TyddpsEjr98">prendre rendez-vous ici</a> : rencontre de 30 minutes, tu choisis un moment qui te convient.</p>
   </section>
