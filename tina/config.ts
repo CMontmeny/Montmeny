@@ -129,8 +129,8 @@ export default defineConfig({
         path: "src/content/theme",
         format: "json",
         ui: {
+          global: true,
           allowedActions: { create: false, delete: false },
-          router: () => "/",
         },
         fields: [
           { name: "title", label: "Nom", type: "string", isTitle: true, required: true },
