@@ -28,7 +28,84 @@ export default defineConfig({
           { name: "nom_menu", label: "Nom dans le menu (nouvelles pages)", type: "string" },
           { name: "dans_menu", label: "Afficher dans le menu du haut", type: "boolean" },
           { name: "ordre_menu", label: "Ordre dans le menu", type: "number" },
-          { name: "body", label: "Contenu de la page", type: "rich-text", isBody: true },
+          {
+            name: "blocs",
+            label: "Blocs de la page (style Squarespace, remplace le texte si rempli)",
+            type: "object",
+            list: true,
+            ui: {
+              itemProps: (item: any) => ({
+                label: item?.texte || item?.titre || item?._template || "Bloc",
+              }),
+            },
+            templates: [
+              {
+                name: "titre",
+                label: "Titre",
+                fields: [
+                  { name: "texte", label: "Texte du titre", type: "string", required: true },
+                  {
+                    name: "niveau",
+                    label: "Grosseur",
+                    type: "string",
+                    options: [
+                      { value: "h1", label: "Très gros" },
+                      { value: "h2", label: "Gros" },
+                      { value: "h3", label: "Moyen" },
+                    ],
+                  },
+                ],
+              },
+              {
+                name: "texte",
+                label: "Texte",
+                fields: [
+                  { name: "contenu", label: "Texte", type: "rich-text" },
+                ],
+              },
+              {
+                name: "image",
+                label: "Image",
+                fields: [
+                  { name: "image", label: "Image", type: "image" },
+                  { name: "legende", label: "Légende", type: "string" },
+                  {
+                    name: "largeur",
+                    label: "Largeur",
+                    type: "string",
+                    options: [
+                      { value: "pleine", label: "Pleine largeur" },
+                      { value: "moyenne", label: "Moyenne" },
+                      { value: "petite", label: "Petite" },
+                    ],
+                  },
+                ],
+              },
+              {
+                name: "bouton",
+                label: "Bouton / lien",
+                fields: [
+                  { name: "texte", label: "Texte du bouton", type: "string", required: true },
+                  { name: "lien", label: "Lien (adresse complète ou page.html)", type: "string", required: true },
+                ],
+              },
+              {
+                name: "projets",
+                label: "Liste des projets (automatique)",
+                fields: [
+                  { name: "titre", label: "Titre de la section", type: "string" },
+                ],
+              },
+              {
+                name: "separateur",
+                label: "Séparateur (ligne)",
+                fields: [
+                  { name: "note", label: "Note interne, non affichée", type: "string" },
+                ],
+              },
+            ],
+          },
+          { name: "body", label: "Contenu de la page (texte simple, si pas de blocs)", type: "rich-text", isBody: true },
         ],
       },
       {

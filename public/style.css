@@ -77,3 +77,17 @@ footer.site p{ margin:0 0 8px; }
   .fiche h1{ font-size:27px; }
   .prev-suiv .droite{ float:none; display:block; margin-top:8px; }
 }
+
+/* ---------- Blocs style Squarespace (éditeur Tina, onglet Pages) ---------- */
+.bloc-image{ margin:18px 0; }
+.bloc-image img{ max-width:100%; height:auto; display:block; }
+.bloc-image.moyenne img{ max-width:640px; }
+.bloc-image.petite img{ max-width:320px; }
+.bloc-image figcaption{ font-size:15px; margin-top:6px; }
+.bloc-bouton{ margin:18px 0; }
+.bloc-bouton a{
+  display:inline-block; padding:8px 18px;
+  border:2px solid var(--texte, #000000);
+  color:var(--texte, #000000); text-decoration:none; font-weight:bold;
+}
+.bloc-bouton a:hover{ background:var(--texte, #000000); color:var(--fond, #ffffff); }

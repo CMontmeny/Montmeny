@@ -1,8 +1,62 @@
 ---
 import TinaMarkdown from '@tinacms/astro/TinaMarkdown.astro';
 import { tinaField } from '@tinacms/astro/tina-field';
-import type { CmsPage } from '../../lib/data';
+import { listProjets, type CmsPage } from '../../lib/data';
 interface Props { data?: CmsPage | null }
 const { data } = Astro.props;
+const blocs: any[] = (data as any)?.blocs ?? [];
+const typeBloc = (b: any) =>
+  String(b?.__typename ?? '').replace(/^PageBlocs/, '').toLowerCase() || String(b?._template ?? '');
+const projets = blocs.some((b) => typeBloc(b) === 'projets') ? await listProjets() : [];
 ---
-{data?.body && <div data-tina-field={tinaField(data, 'body')}><TinaMarkdown content={data.body} /></div>}
+{blocs.length > 0 ? (
+  <div data-tina-field={tinaField(data as any, 'blocs')}>
+    {blocs.map((bloc, i) => {
+      const type = typeBloc(bloc);
+      if (type === 'titre') {
+        const Niveau = ['h1', 'h2', 'h3'].includes(bloc.niveau) ? bloc.niveau : 'h2';
+        return <Niveau data-tina-field={tinaField(data as any, 'blocs', i)}>{bloc.texte}</Niveau>;
+      }
+      if (type === 'texte') {
+        return (
+          <div data-tina-field={tinaField(data as any, 'blocs', i)}>
+            {bloc.contenu && <TinaMarkdown content={bloc.contenu} />}
+          </div>
+        );
+      }
+      if (type === 'image') {
+        return (
+          <figure class={`bloc-image ${bloc.largeur ?? 'pleine'}`} data-tina-field={tinaField(data as any, 'blocs', i)}>
+            {bloc.image && <img src={bloc.image} alt={bloc.legende ?? ''} />}
+            {bloc.legende && <figcaption>{bloc.legende}</figcaption>}
+          </figure>
+        );
+      }
+      if (type === 'bouton') {
+        return (
+          <p class="bloc-bouton" data-tina-field={tinaField(data as any, 'blocs', i)}>
+            <a href={bloc.lien}>{bloc.texte}</a>
+          </p>
+        );
+      }
+      if (type === 'projets') {
+        return (
+          <section aria-label="Projets" data-tina-field={tinaField(data as any, 'blocs', i)}>
+            <h2 class="projets-titre">{bloc.titre || 'Projets'}</h2>
+            {projets.map((p) => (
+              <article class="projet">
+                <h3><a href={`projets/${p._sys.filename}.html`}>{p.nom}</a></h3>
+                <p class="lieu-annee">{p.lieu_annee}</p>
+                <p class="desc">{p.desc}</p>
+              </article>
+            ))}
+          </section>
+        );
+      }
+      if (type === 'separateur') return <hr />;
+      return null;
+    })}
+  </div>
+) : (
+  data?.body && <div data-tina-field={tinaField(data, 'body')}><TinaMarkdown content={data.body} /></div>
+)}
