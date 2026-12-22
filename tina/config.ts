@@ -134,6 +134,43 @@ export default defineConfig({
         },
         fields: [
           { name: "title", label: "Nom", type: "string", isTitle: true, required: true },
+          {
+            name: "preset",
+            label: "Thème prédéfini (le fun, un seul choix)",
+            type: "string",
+            options: [
+              { value: "personnalise", label: "Personnalisé, mes couleurs ci-dessous" },
+              { value: "vieux-html", label: "Vieux HTML, blanc, Times, liens bleus" },
+              { value: "foret", label: "Forêt, vert pâle et Georgia" },
+              { value: "nuit-etoilee", label: "Nuit étoilée, fond bleu nuit" },
+              { value: "papier-journal", label: "Papier journal, crème et lignes" },
+              { value: "terminal", label: "Terminal, noir et vert, Courier" },
+              { value: "bonbon", label: "Bonbon, rose et Verdana" },
+              { value: "automne", label: "Automne, orange brûlé" },
+              { value: "lac", label: "Lac, bleu pâle et Arial" },
+            ],
+          },
+          {
+            name: "motif_fond",
+            label: "Motif de fond (si personnalisé)",
+            type: "string",
+            options: [
+              { value: "aucun", label: "Aucun" },
+              { value: "pois", label: "Pois" },
+              { value: "grille", label: "Grille" },
+              { value: "lignes", label: "Lignes de cahier" },
+            ],
+          },
+          {
+            name: "coins",
+            label: "Coins des boutons et images",
+            type: "string",
+            options: [
+              { value: "carres", label: "Carrés, vieux HTML" },
+              { value: "arrondis", label: "Arrondis" },
+            ],
+          },
+          { name: "couleur_titre", label: "Couleur des titres (si personnalisé)", type: "string", ui: { component: "color" } },
           { name: "fond", label: "Couleur de fond", type: "string", ui: { component: "color" } },
           { name: "texte", label: "Couleur du texte", type: "string", ui: { component: "color" } },
           { name: "liens", label: "Couleur des liens", type: "string", ui: { component: "color" } },

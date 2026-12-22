@@ -14,7 +14,9 @@ body{
   margin:8px auto;
   padding:0 8px;
   max-width:var(--largeur-max, none);
-  background:var(--fond, #ffffff);
+  background-color:var(--fond, #ffffff);
+  background-image:var(--motif, none);
+  background-size:var(--motif-taille, auto);
   color:var(--texte, #000000);
   font-family:var(--police, "Times New Roman", Times, serif);
   font-size:var(--taille-texte, 18px);
@@ -26,7 +28,7 @@ a:visited{ color:var(--liens-visites, #551a8b); }
 
 /* ---------- En-tête commun (le même sur toutes les pages) ---------- */
 .nom-site{ font-size:var(--taille-titre-site, 26px); font-weight:bold; margin:10px 0 4px; }
-.nom-site a{ color:var(--texte, #000000); text-decoration:none; }
+.nom-site a{ color:var(--titre, var(--texte, #000000)); text-decoration:none; }
 .nom-site .domaine{ font-weight:normal; font-size:18px; }
 nav.principale{ margin:0 0 6px; }
 nav.principale a{ margin-right:14px; }
@@ -80,7 +82,7 @@ footer.site p{ margin:0 0 8px; }
 
 /* ---------- Blocs style Squarespace (éditeur Tina, onglet Pages) ---------- */
 .bloc-image{ margin:18px 0; }
-.bloc-image img{ max-width:100%; height:auto; display:block; }
+.bloc-image img{ max-width:100%; height:auto; display:block; border-radius:var(--coins, 0px); }
 .bloc-image.moyenne img{ max-width:640px; }
 .bloc-image.petite img{ max-width:320px; }
 .bloc-image figcaption{ font-size:15px; margin-top:6px; }
@@ -88,6 +90,9 @@ footer.site p{ margin:0 0 8px; }
 .bloc-bouton a{
   display:inline-block; padding:8px 18px;
   border:2px solid var(--texte, #000000);
+  border-radius:var(--coins, 0px);
   color:var(--texte, #000000); text-decoration:none; font-weight:bold;
 }
 .bloc-bouton a:hover{ background:var(--texte, #000000); color:var(--fond, #ffffff); }
+
+h1, h2, h3{ color:var(--titre, var(--texte, #000000)); }

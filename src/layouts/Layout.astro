@@ -17,13 +17,39 @@ const polices: Record<string, string> = {
   systeme: 'system-ui, -apple-system, "Segoe UI", sans-serif',
 };
 const t = theme as Record<string, unknown>;
+// Thèmes prédéfinis : un choix dans l'éditeur et tout le look change.
+// « personnalise » laisse les couleurs et la police choisies à la main.
+const presets: Record<string, Record<string, string>> = {
+  'vieux-html': { fond: '#ffffff', texte: '#000000', liens: '#0000ee', liens_visites: '#551a8b', titre: '#000000', police: 'times', motif: 'aucun' },
+  foret: { fond: '#f2f5e9', texte: '#1d2b1a', liens: '#1a6b2e', liens_visites: '#6b4a1a', titre: '#14532d', police: 'georgia', motif: 'pois' },
+  'nuit-etoilee': { fond: '#101426', texte: '#e8eaf6', liens: '#8ecbff', liens_visites: '#c3a6ff', titre: '#ffd97a', police: 'georgia', motif: 'pois' },
+  'papier-journal': { fond: '#f7f1e1', texte: '#22201c', liens: '#8a3324', liens_visites: '#5b4a2f', titre: '#22201c', police: 'times', motif: 'lignes' },
+  terminal: { fond: '#0a0f0a', texte: '#33ff66', liens: '#99ffbb', liens_visites: '#1a9944', titre: '#33ff66', police: 'courier', motif: 'grille' },
+  bonbon: { fond: '#fff0f6', texte: '#4a1030', liens: '#d6336c', liens_visites: '#7b2d8b', titre: '#d6336c', police: 'verdana', motif: 'pois' },
+  automne: { fond: '#fdf3e3', texte: '#3b2412', liens: '#b3540e', liens_visites: '#7a3b1e', titre: '#8a3b12', police: 'georgia', motif: 'aucun' },
+  lac: { fond: '#eaf6fb', texte: '#12303f', liens: '#0077b6', liens_visites: '#5e60ce', titre: '#023e8a', police: 'arial', motif: 'lignes' },
+};
+const preset = presets[String(t.preset)] ?? null;
+const choix = (cle: string, defaut: string) =>
+  preset?.[cle] ?? couleur(t[cle], defaut);
+const motifs: Record<string, string> = {
+  aucun: 'none',
+  pois: 'radial-gradient(circle, rgba(128,128,128,.18) 1.5px, transparent 1.6px)',
+  grille: 'linear-gradient(rgba(128,128,128,.14) 1px, transparent 1px), linear-gradient(90deg, rgba(128,128,128,.14) 1px, transparent 1px)',
+  lignes: 'repeating-linear-gradient(transparent, transparent 27px, rgba(128,128,128,.16) 28px)',
+};
+const motifNom = preset?.motif ?? String(t.motif_fond ?? 'aucun');
 const largeur = nombre(t.largeur_max, 0, 0, 2000);
 const vars = [
-  `--fond:${couleur(t.fond, '#ffffff')}`,
-  `--texte:${couleur(t.texte, '#000000')}`,
-  `--liens:${couleur(t.liens, '#0000ee')}`,
-  `--liens-visites:${couleur(t.liens_visites, '#551a8b')}`,
-  `--police:${polices[String(t.police)] ?? polices.times}`,
+  `--fond:${choix('fond', '#ffffff')}`,
+  `--texte:${choix('texte', '#000000')}`,
+  `--liens:${choix('liens', '#0000ee')}`,
+  `--liens-visites:${choix('liens_visites', '#551a8b')}`,
+  `--titre:${preset?.titre ?? couleur(t.couleur_titre, couleur(t.texte, '#000000'))}`,
+  `--police:${polices[preset?.police ?? String(t.police)] ?? polices.times}`,
+  `--motif:${motifs[motifNom] ?? 'none'}`,
+  `--motif-taille:${motifNom === 'pois' ? '22px 22px' : motifNom === 'grille' ? '28px 28px' : 'auto'}`,
+  `--coins:${t.coins === 'arrondis' ? '14px' : '0px'}`,
   `--taille-texte:${nombre(t.taille_texte, 18, 12, 32)}px`,
   `--interligne:${['1.3', '1.45', '1.6', '1.8'].includes(String(t.interligne)) ? String(t.interligne) : '1.45'}`,
   `--taille-titre-site:${nombre(t.taille_titre_site, 26, 14, 64)}px`,
