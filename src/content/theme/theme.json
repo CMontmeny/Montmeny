@@ -1,1 +1,17 @@
-{"fond": "#ffffff", "interligne": "1.45", "largeur_max": 0, "liens": "#0000ee", "liens_soulignes": true, "liens_visites": "#551a8b", "police": "times", "taille_texte": 18, "taille_titre_site": 26, "texte": "#000000", "title": "Thème du site", "preset": "foret", "motif_fond": "aucun", "coins": "arrondis", "couleur_titre": "#000000"}
+{
+  "title": "Thème du site",
+  "preset": "vieux-html",
+  "motif_fond": "lignes",
+  "coins": "arrondis",
+  "couleur_titre": "#000000",
+  "fond": "#ffffff",
+  "texte": "#000000",
+  "liens": "#0000ee",
+  "liens_visites": "#551a8b",
+  "police": "courier",
+  "taille_texte": 18,
+  "interligne": "1.45",
+  "taille_titre_site": 26,
+  "largeur_max": 0,
+  "liens_soulignes": true
+}
